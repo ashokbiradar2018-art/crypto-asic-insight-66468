@@ -6,9 +6,10 @@ interface ASICMetricsProps {
   algorithm: string;
   isSimulating: boolean;
   currentRound: number;
+  mode?: "encrypt" | "decrypt";
 }
 
-const ASICMetrics = ({ algorithm, isSimulating, currentRound }: ASICMetricsProps) => {
+const ASICMetrics = ({ algorithm, isSimulating, currentRound, mode = "encrypt" }: ASICMetricsProps) => {
   const getMetrics = () => {
     if (algorithm.includes("AES-128")) {
       return {
@@ -42,7 +43,9 @@ const ASICMetrics = ({ algorithm, isSimulating, currentRound }: ASICMetricsProps
 
   return (
     <Card className="tech-card p-6">
-      <h3 className="text-xl font-bold text-primary mb-6">ASIC Metrics</h3>
+      <h3 className="text-xl font-bold text-primary mb-6">
+        ASIC Metrics {mode === "decrypt" && <span className="text-sm text-tech-green ml-2">(Decryption)</span>}
+      </h3>
       <div className="space-y-6">
         <div>
           <div className="flex items-center justify-between mb-2">

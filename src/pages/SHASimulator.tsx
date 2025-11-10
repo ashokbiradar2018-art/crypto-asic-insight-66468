@@ -3,7 +3,9 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { ArrowLeft, Play, Download } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { ArrowLeft, Play, Download, Lock, AlertCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import ASICMetrics from "@/components/ASICMetrics";
@@ -65,6 +67,7 @@ const SHASimulator = () => {
   };
 
   return (
+    <TooltipProvider>
     <div className="min-h-screen p-8">
       <div className="max-w-7xl mx-auto space-y-8">
         <Link to="/">
@@ -85,6 +88,44 @@ const SHASimulator = () => {
           <div className="lg:col-span-2 space-y-6">
             <Card className="tech-card p-6">
               <div className="space-y-4">
+                <div className="flex items-center justify-between p-4 bg-secondary/5 rounded-lg border border-secondary/20">
+                  <div className="flex items-center gap-3">
+                    <Lock className="h-5 w-5 text-secondary" />
+                    <div>
+                      <Label className="text-sm font-semibold">Operation Mode</Label>
+                      <p className="text-xs text-muted-foreground">
+                        One-way cryptographic hash
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span className="text-sm font-medium text-secondary">
+                      Hash
+                    </span>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <div className="relative">
+                          <Switch
+                            disabled={true}
+                            checked={false}
+                            className="opacity-50 cursor-not-allowed"
+                          />
+                          <AlertCircle className="h-4 w-4 text-muted-foreground absolute -top-1 -right-1" />
+                        </div>
+                      </TooltipTrigger>
+                      <TooltipContent>
+                        <p className="max-w-xs text-sm">
+                          SHA-256 hashing is irreversible – decryption not supported.
+                          Hash functions are one-way cryptographic operations.
+                        </p>
+                      </TooltipContent>
+                    </Tooltip>
+                    <span className="text-sm font-medium text-muted-foreground line-through">
+                      Decrypt
+                    </span>
+                  </div>
+                </div>
+
                 <div>
                   <Label htmlFor="message" className="text-primary">
                     Input Message
@@ -150,6 +191,7 @@ const SHASimulator = () => {
         </div>
       </div>
     </div>
+    </TooltipProvider>
   );
 };
 

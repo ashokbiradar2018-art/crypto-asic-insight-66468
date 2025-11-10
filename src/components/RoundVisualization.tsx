@@ -5,20 +5,25 @@ interface RoundVisualizationProps {
   currentRound: number;
   totalRounds: number;
   isActive: boolean;
+  mode?: "encrypt" | "decrypt";
 }
 
 const RoundVisualization = ({
   currentRound,
   totalRounds,
   isActive,
+  mode = "encrypt",
 }: RoundVisualizationProps) => {
   const progress = (currentRound / totalRounds) * 100;
+  const isDecrypt = mode === "decrypt";
 
   return (
     <Card className="tech-card p-6">
       <div className="space-y-4">
         <div className="flex justify-between items-center">
-          <h3 className="text-xl font-bold text-primary">Round Progress</h3>
+          <h3 className={`text-xl font-bold ${isDecrypt ? "text-tech-green" : "text-primary"}`}>
+            {isDecrypt ? "Inverse Round Progress" : "Round Progress"}
+          </h3>
           <span className="text-sm text-muted-foreground">
             {currentRound} / {totalRounds} rounds
           </span>
@@ -59,10 +64,13 @@ const RoundVisualization = ({
         </div>
 
         {isActive && (
-          <div className="mt-6 p-4 bg-primary/5 rounded-lg border border-primary/20">
+          <div className={`mt-6 p-4 rounded-lg border ${isDecrypt ? "bg-tech-green/5 border-tech-green/20" : "bg-primary/5 border-primary/20"}`}>
             <div className="flex items-center space-x-3">
-              <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
-              <span className="text-sm text-primary font-mono">Processing round {currentRound}...</span>
+              <div className={`w-2 h-2 rounded-full animate-pulse ${isDecrypt ? "bg-tech-green" : "bg-primary"}`} />
+              <span className={`text-sm font-mono ${isDecrypt ? "text-tech-green" : "text-primary"}`}>
+                Processing {isDecrypt ? "inverse " : ""}round {currentRound}...
+                {isDecrypt && <span className="ml-2 text-xs">(InvSubBytes, InvShiftRows, InvMixColumns)</span>}
+              </span>
             </div>
           </div>
         )}

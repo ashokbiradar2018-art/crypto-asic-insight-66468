@@ -1,22 +1,12 @@
 # Welcome to your CryptoGraphic Implementation project
 
-## Project info
-
-**URL**: https://lovable.dev/projects/653d907a-1382-4c5d-b84b-6224cf504e8e
-
 ## How can I edit this code?
 
 There are several ways of editing your application.
 
-**Use Lovable**
-
-Simply visit the [CryptoGraphic Implementation](https://lovable.dev/projects/653d907a-1382-4c5d-b84b-6224cf504e8e) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
 **Use your preferred IDE**
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+If you want to work locally using your own IDE, you can clone this repo and push changes.
 
 The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
 
@@ -62,12 +52,4 @@ This project is built with:
 
 ## How can I deploy this project?
 
-Simply open [CryptoGraphic Implementation](https://lovable.dev/projects/653d907a-1382-4c5d-b84b-6224cf504e8e) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+You can deploy this project using any static hosting service like Vercel, Netlify, or GitHub Pages.

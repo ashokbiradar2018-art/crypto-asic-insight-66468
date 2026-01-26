@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Lock, Hash, Activity, Cpu, Zap, BarChart3 } from "lucide-react";
+import { Lock, Hash, Activity, Cpu, Zap, BarChart3, Wifi } from "lucide-react";
 
 const Dashboard = () => {
   const algorithms = [
@@ -18,6 +18,13 @@ const Dashboard = () => {
       icon: Hash,
       description: "Secure Hash Algorithm 256-bit cryptographic hash function",
       color: "text-secondary",
+    },
+    {
+      id: "iot",
+      name: "IoT Device Monitor",
+      icon: Wifi,
+      description: "Real-time monitoring and management of IoT devices (In Progress)",
+      color: "text-accent",
     },
   ];
 
@@ -60,7 +67,7 @@ const Dashboard = () => {
         {/* Algorithm Selection */}
         <div className="space-y-4">
           <h2 className="text-2xl font-bold text-primary">Select Algorithm</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {algorithms.map((algo) => (
               <Link key={algo.id} to={`/${algo.id}`}>
                 <Card className="tech-card p-8 hover:cyber-border transition-all duration-300 cursor-pointer group">
